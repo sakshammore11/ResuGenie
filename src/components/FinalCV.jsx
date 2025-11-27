@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import JakeRyanTemplate from "./JakeRyanTemplate";
 import "./FinalCV.css";
 
 const FinalCV = ({ resumeData }) => {
@@ -19,7 +20,7 @@ const FinalCV = ({ resumeData }) => {
 
       // Always include `credentials: "include"` to avoid CORS issues
       const response = await fetch(
-        `http://localhost:5000/api/resume/${downloadFormat}`,
+        `http://localhost:5001/api/resume/${downloadFormat}`,
         {
           method: "GET",
           headers: {
@@ -69,7 +70,7 @@ const FinalCV = ({ resumeData }) => {
       {/* Navigation Bar */}
       <div className="navigation">
         <div className="container nav-content">
-          <div className="logo">AI Resume Builder</div>
+          <div className="logo">ResuGenie 🧞</div>
           <div className="nav-steps">
             <span className="nav-step completed">Form</span>
             <span className="nav-step completed">Preview</span>
@@ -172,6 +173,9 @@ const FinalCV = ({ resumeData }) => {
           {/* Right Side - Resume Preview */}
           <div className="final-preview">
             <div className="resume-final" id="resume-final">
+              <JakeRyanTemplate resumeData={resumeData} />
+            </div>
+            <div className="resume-final-old" style={{display: 'none'}}>
               {/* Header */}
               <div className="resume-header">
                 <h1 className="resume-name">

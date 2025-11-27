@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import JakeRyanTemplate from './JakeRyanTemplate'
 import './ResumePreview.css'
 
 const ResumePreview = ({ resumeData, updateResumeData }) => {
@@ -28,7 +29,7 @@ const ResumePreview = ({ resumeData, updateResumeData }) => {
     <div className="preview-page">
       <div className="navigation">
         <div className="container nav-content">
-          <div className="logo">AI Resume Builder</div>
+          <div className="logo">ResuGenie 🧞</div>
           <div className="nav-steps">
             <span className="nav-step completed">Form</span>
             <span className="nav-step active">Preview</span>
@@ -59,6 +60,9 @@ const ResumePreview = ({ resumeData, updateResumeData }) => {
 
           <div className="resume-preview">
             <div className="resume-paper">
+              <JakeRyanTemplate resumeData={resumeData} />
+            </div>
+            <div className="resume-paper-old" style={{display: 'none'}}>
               {/* Header Section */}
               <div className="resume-header">
                 <h1 className="resume-name">{resumeData.personalInfo.fullName || 'Your Name'}</h1>

@@ -1,0 +1,189 @@
+/* Jake Ryan ATS-Friendly Resume Template */
+.jake-ryan-resume {
+  max-width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto;
+  padding: 0.5in 0.5in;
+  background: white;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 11pt;
+  line-height: 1.15;
+  color: #000;
+}
+
+/* Header */
+.jr-header {
+  text-align: center;
+  margin-bottom: 8pt;
+}
+
+.jr-name {
+  font-size: 20pt;
+  font-weight: bold;
+  margin: 0 0 4pt 0;
+  letter-spacing: 0.5pt;
+  text-transform: uppercase;
+}
+
+.jr-contact {
+  font-size: 10pt;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.jr-contact span,
+.jr-contact a {
+  color: #000;
+  text-decoration: none;
+}
+
+.jr-contact a:hover {
+  text-decoration: underline;
+}
+
+.jr-contact .separator {
+  margin: 0 6pt;
+}
+
+/* Sections */
+.jr-section {
+  margin-bottom: 12pt;
+}
+
+.jr-section-title {
+  font-size: 11pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 0 2pt 0;
+  letter-spacing: 0.5pt;
+}
+
+.jr-section-line {
+  border-bottom: 1px solid #000;
+  margin-bottom: 6pt;
+}
+
+/* Items */
+.jr-education-item,
+.jr-experience-item,
+.jr-project-item {
+  margin-bottom: 10pt;
+}
+
+.jr-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4pt;
+}
+
+.jr-item-left {
+  flex: 1;
+}
+
+.jr-item-left strong {
+  font-weight: bold;
+  font-size: 11pt;
+}
+
+.jr-item-subtitle {
+  font-size: 10.5pt;
+  margin-top: 2pt;
+}
+
+.jr-item-right {
+  text-align: right;
+  font-size: 10.5pt;
+  white-space: nowrap;
+  margin-left: 12pt;
+}
+
+.jr-item-right a {
+  color: #000;
+  text-decoration: none;
+}
+
+.jr-item-right a:hover {
+  text-decoration: underline;
+}
+
+.jr-technologies {
+  font-size: 10.5pt;
+}
+
+/* Bullet Lists */
+.jr-bullet-list {
+  margin: 4pt 0 0 18pt;
+  padding: 0;
+  list-style-type: disc;
+}
+
+.jr-bullet-list li {
+  margin-bottom: 3pt;
+  line-height: 1.2;
+  font-size: 10.5pt;
+}
+
+/* Skills */
+.jr-skills {
+  font-size: 10.5pt;
+}
+
+.jr-skill-category {
+  margin-bottom: 4pt;
+  line-height: 1.3;
+}
+
+.jr-skill-category strong {
+  font-weight: bold;
+}
+
+/* Summary */
+.jr-summary {
+  margin-bottom: 12pt;
+}
+
+.jr-summary p {
+  margin: 0;
+  line-height: 1.3;
+  text-align: justify;
+}
+
+/* Print Styles */
+@media print {
+  .jake-ryan-resume {
+    padding: 0.5in;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .jr-contact a {
+    color: #000 !important;
+  }
+
+  .jr-item-right a {
+    color: #000 !important;
+  }
+}
+
+/* Ensure ATS compatibility */
+.jake-ryan-resume * {
+  box-sizing: border-box;
+}
+
+/* No special characters or graphics that might confuse ATS */
+.jake-ryan-resume strong,
+.jake-ryan-resume em {
+  font-style: normal;
+}
+
+.jake-ryan-resume strong {
+  font-weight: bold;
+}
+
+.jake-ryan-resume em {
+  font-style: italic;
+}

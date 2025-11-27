@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import AIEnhancer from './AIEnhancer';
 import './ResumeForm.css';
 
 const ResumeForm = ({ resumeData, updateResumeData }) => {
@@ -38,7 +39,7 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
         }
 
         setIsLoading(true);
-        const res = await fetch("http://localhost:5000/api/resume/get", {
+        const res = await fetch("http://localhost:5001/api/resume/get", {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -93,7 +94,7 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
     try {
       console.log('💾 Saving resume data...', formData);
 
-      const response = await fetch('http://localhost:5000/api/resume/save', {
+      const response = await fetch('http://localhost:5001/api/resume/save', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -185,12 +186,16 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
   const renderSummary = () => (
     <div className="form-section">
       <h3>Professional Summary</h3>
-      <textarea
-        className="form-input form-textarea"
+      <p className="section-hint">✨ Type a few keywords about yourself, and AI will create a professional summary</p>
+      <AIEnhancer
         value={formData.summary}
-        onChange={(e) => handleInputChange(null, 'summary', e.target.value)}
-        rows="6"
-        placeholder="Write a brief professional summary..."
+        onEnhance={(value) => handleInputChange(null, 'summary', value)}
+        context={{
+          type: 'summary',
+          role: formData.experience[0]?.position || ''
+        }}
+        placeholder="e.g., 'Software engineer, 3 years, Python, React' → AI will create a compelling summary"
+        multiline={true}
       />
     </div>
   );
@@ -237,13 +242,17 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
               handleInputChange('experience', 'position', e.target.value, index)
             }
           />
-          <textarea
-            className="form-input form-textarea"
-            placeholder="Description..."
+          <label className="form-label">Description (Type keywords, AI will expand)</label>
+          <AIEnhancer
             value={exp.description}
-            onChange={(e) =>
-              handleInputChange('experience', 'description', e.target.value, index)
-            }
+            onEnhance={(value) => handleInputChange('experience', 'description', value, index)}
+            context={{
+              type: 'experience',
+              jobTitle: exp.position,
+              company: exp.company
+            }}
+            placeholder="e.g., 'Python API development' → AI will create professional bullet points"
+            multiline={true}
           />
           <button
             className="remove-btn"
@@ -391,13 +400,16 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
               handleInputChange('projects', 'name', e.target.value, index)
             }
           />
-          <textarea
-            className="form-input form-textarea"
-            placeholder="Description"
+          <label className="form-label">Description (Type keywords, AI will expand)</label>
+          <AIEnhancer
             value={project.description}
-            onChange={(e) =>
-              handleInputChange('projects', 'description', e.target.value, index)
-            }
+            onEnhance={(value) => handleInputChange('projects', 'description', value, index)}
+            context={{
+              type: 'project',
+              projectName: project.name
+            }}
+            placeholder="e.g., 'React e-commerce app' → AI will create detailed bullet points"
+            multiline={true}
           />
           <input
             type="text"
@@ -446,7 +458,7 @@ const ResumeForm = ({ resumeData, updateResumeData }) => {
     <div className="resume-form-page">
       <div className="navigation">
         <div className="container nav-content">
-          <div className="logo">AI Resume Builder</div>
+          <div className="logo">ResuGenie 🧞</div>
           <div className="nav-steps">
             <span className="nav-step active">Form</span>
             <span className="nav-step inactive">Preview</span>

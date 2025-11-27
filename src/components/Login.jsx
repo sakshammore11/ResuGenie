@@ -23,7 +23,7 @@ const Login = ({ onLogin }) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch("http://localhost:5001/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -58,7 +58,7 @@ const Login = ({ onLogin }) => {
     <div className="login-page">
       <div className="login-container">
         <div className="login-header">
-          <h1 className="login-title">AI Resume Builder</h1>
+          <h1 className="login-title">ResuGenie 🧞</h1>
           <p className="login-subtitle">Create professional resumes with AI assistance</p>
         </div>
 

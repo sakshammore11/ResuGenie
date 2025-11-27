@@ -3,6 +3,13 @@
   background-color: #f8fafc;
 }
 
+.section-hint {
+  font-size: 0.9rem;
+  color: #667eea;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
 .form-layout {
   display: grid;
   grid-template-columns: 280px 1fr;
